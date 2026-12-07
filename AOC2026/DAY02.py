@@ -11,8 +11,8 @@ import os
 import my_utils as mu
 
 #   Constants
-TEST = True
-DEBUG = True
+TEST = False
+DEBUG = False
 
 
 #   Utility Functions
@@ -47,11 +47,10 @@ def part2(data):
             print("------------")
             print("DAY 2 - NEW LINE")
             print("------------")
-        sorted_line = mu.sort_waypoints(line)
-
-
-
-    return sorted_line
+        total_distance = mu.find_max_distance(line, DEBUG)
+        if DEBUG or TEST:
+            print(f"Total distance: {total_distance}")
+    return total_distance
 
 #   Main Function
 def main():

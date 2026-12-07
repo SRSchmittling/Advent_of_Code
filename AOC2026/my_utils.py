@@ -1,4 +1,5 @@
 from logging import DEBUG
+from collections import Counter
 
 import numpy as np
 import pandas as pd
@@ -14,12 +15,12 @@ def getdata(ifile, pflag=0):
             print(data)
     return np.asarray(data)
 
-def split_test_data(data):
-    # splits test data into DAY01 and DAY02 data
+def split_test_data(data): 
+    # splits test data into PART 1 and PART 2 data (!!!)
     target = "-----"
     idx = np.where(data ==target)[0][0]
-    day01_data = data[:idx]
-    day02_data = data[idx+1:]
+    day01_data = data[:idx] # part01
+    day02_data = data[idx+1:] # part02
     return day01_data, day02_data
     
 
@@ -70,11 +71,55 @@ def get_distance(prev, curr, DEBUG):
 
 # DAY 02
 
-def sort_waypoints(line):
-    order = ['r', 'o', 'y', 'g', 'b', 'v']
-    # create rank mapping
-    rank = {char: i for i, char in enumerate(order)}
-    sorted_s = np.str_("".join(sorted(str(line), key=lambda c: rank.get(c, len(order)))))
+def find_max_distance(line, DEBUG):
+    waypoints = pd.DataFrame(
+        [
+            [6, 1, 2, 3, 4, 5],
+            [5, 6, 1, 2, 3, 4],
+            [4, 5, 6, 1, 2, 3],
+            [3, 4, 5, 6, 1, 2],
+            [2, 3, 4, 5, 6, 1],
+            [1, 2, 3, 4, 5, 6]
+        ],
+        index=["r", "o", "y", "g", "b", "v"],
+        columns=["r", "o", "y", "g", "b", "v"]
+    )
+    # count instances of each character in line
+    counts = Counter(line)
+    # extract list of unique characters in line
+    unique_chars = list(set(line))
     if DEBUG:
-        print(sorted_s)
-    return sorted_s
+        print(f"Counts: {counts}")
+        print(f"Unique Characters: {unique_chars}")
+    prev = 'r'
+    max_distance = 0
+    while unique_chars:
+        # find curr waypoint with max distance from prev
+        curr = waypoints.loc[prev,unique_chars].idxmax()
+        # get distance from prev to curr; add to max_distance
+        dist_from_prev = waypoints.loc[prev,curr]
+        max_distance += dist_from_prev
+        # get distance associated with copies of curr; add to max_distance
+        curr_count = counts[curr]-1
+        curr_dist = curr_count * 6 # distance between same waypoints is 6
+        max_distance += curr_dist
+        # remove curr from unique_chars
+        unique_chars.remove(curr)
+        if DEBUG:
+            print(f"Prev: {prev}, Curr: {curr}, Count: {curr_count}, Curr Distance: {curr_dist}, Max Distance: {max_distance}, Unique Chars: {unique_chars}")
+        prev = curr
+
+
+    # rybryb
+    # r -> rrbbyy r->r (6) + r->r (6) + r->b (4) + b->b (6) + b->y (4) + y->y (6) = 32 prev->curr + 6*count-1 + prev->curr + 6*count-1 + prev->curr + 6*count-1
+
+    #You need to find the first character that has the max distance from 'r'.
+    #find out how many of those characters you have in counts.
+    #generate that many instance of those characters and add it to a new string
+    # REVIEW THE MATH PART FOR THIS: WHAT ARE YOU COUNTING?
+    # find the max distance between this character and the other characters
+    # in unique list
+
+    if DEBUG:
+        print(unique_chars)
+    return max_distance
