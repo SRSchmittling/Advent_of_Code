@@ -15,13 +15,14 @@ def getdata(ifile, pflag=0):
             print(data)
     return np.asarray(data)
 
-def split_test_data(data): 
+def split_day_data(data): 
     # splits test data into PART 1 and PART 2 data (!!!)
     target = "-----"
     idx = np.where(data ==target)[0][0]
     day01_data = data[:idx] # part01
     day02_data = data[idx+1:] # part02
     return day01_data, day02_data
+
     
 
 # DAY01
@@ -123,3 +124,22 @@ def find_max_distance(line, DEBUG):
     if DEBUG:
         print(unique_chars)
     return max_distance
+
+# DAY03
+
+def get_tree_locations(tree_map):
+    processed_rows = []
+    for row, map in enumerate(tree_map):
+        if DEBUG:
+            print(f'Row: {row}')
+            print(f'Map: {map}')
+        tree_locs = [i for i, char in enumerate(map) if char == "#"]
+        if DEBUG:
+            print(f'Tree locs: {tree_locs}')
+        curr_row = np.column_stack((np.full_like(tree_locs, row), tree_locs))
+        if DEBUG:
+            print(f'Current row coords: {curr_row}')
+        processed_rows.append(curr_row)
+        if DEBUG:
+            print(f'Coords: {processed_rows}')    
+    return 0

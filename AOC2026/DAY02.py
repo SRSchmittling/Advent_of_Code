@@ -4,8 +4,6 @@
 #
 #
 #   Import Statements
-from logging import DEBUG
-
 import numpy as np
 import os
 import my_utils as mu
@@ -63,7 +61,7 @@ def main():
         print(f"ifile: {ifile}")
     data = mu.getdata(ifile)
     if TEST:
-        day01_data, day02_data = mu.split_test_data(data)
+        day01_data, day02_data = mu.split_day_data(data)
     else:
         day01_data = data
         day02_data = data
