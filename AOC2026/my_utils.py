@@ -128,8 +128,12 @@ def find_max_distance(line, DEBUG):
 # DAY03
 
 def get_tree_locations(tree_map):
+    # This function has been passed one tree map
+    map_id = 0
     processed_rows = []
+    loc_list = []
     for row, map in enumerate(tree_map):
+        # In test file each row is a new map, final data should be one row.
         if DEBUG:
             print(f'Row: {row}')
             print(f'Map: {map}')
@@ -139,7 +143,10 @@ def get_tree_locations(tree_map):
         curr_row = np.column_stack((np.full_like(tree_locs, row), tree_locs))
         if DEBUG:
             print(f'Current row coords: {curr_row}')
-        processed_rows.append(curr_row)
-        if DEBUG:
-            print(f'Coords: {processed_rows}')    
+        #processed_rows.append(curr_row)
+        processed_rows.extend(curr_row.tolist())
+    return processed_rows
+
+def get_distances(tree_locs):
+    import numpy as np
     return 0
